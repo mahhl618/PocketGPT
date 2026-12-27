@@ -1,0 +1,17 @@
+{
+  "name": "PocketGPT",
+  "short_name": "PocketGPT",
+  "description": "个人无纸化学习向极简 AI 对话客户端",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#212121",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" width="1200" height="640" role="img" aria-label="PocketGPT Workspace Preview — Calm 3-Zone Interface">
+  <defs>
+    <linearGradient id="frameBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#171719"/>
+      <stop offset="100%" stop-color="#1c1d20"/>
+    </linearGradient>
+    <linearGradient id="accentPill" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#2563eb"/>
+      <stop offset="100%" stop-color="#3b82f6"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Window Container -->
+  <rect x="10" y="10" width="1180" height="620" rx="20" fill="url(#frameBg)" stroke="#2c2d33" stroke-width="1.5"/>
+
+  <!-- Top Window Chrome -->
+  <rect x="10" y="10" width="1180" height="44" rx="20" fill="#131315"/>
+  <rect x="10" y="34" width="1180" height="20" fill="#131315"/>
+  <line x1="10" y1="54" x2="1190" y2="54" stroke="#26272c" stroke-width="1"/>
+  <circle cx="36" cy="32" r="5.5" fill="#3f3f46"/>
+  <circle cx="56" cy="32" r="5.5" fill="#3f3f46"/>
+  <circle cx="76" cy="32" r="5.5" fill="#3f3f46"/>
+  <text x="112" y="36.5" fill="#e4e4e7" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Arial, sans-serif" font-size="13" font-weight="600">PocketGPT</text>
+  <rect x="510" y="20" width="180" height="24" rx="12" fill="#1e1f23" stroke="#2c2d33"/>
+  <text x="600" y="36" text-anchor="middle" fill="#a1a1aa" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">localhost:3080</text>
+  <circle cx="1142" cy="32" r="4" fill="#10b981"/>
+  <text x="1154" y="36" fill="#71717a" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">68 MB</text>
+
+  <!-- LEFT SIDEBAR -->
+  <rect x="10" y="54" width="236" height="576" fill="#151517"/>
+  <line x1="246" y1="54" x2="246" y2="630" stroke="#26272c" stroke-width="1"/>
+
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Arial, sans-serif">
+    <!-- New Chat button -->
+    <rect x="26" y="72" width="204" height="36" rx="12" fill="#232428" stroke="#30323a"/>
+    <text x="42" y="94.5" fill="#f4f4f5" font-size="12.5" font-weight="500">+  New Conversation</text>
+
+    <!-- Search input -->
+    <rect x="26" y="120" width="204" height="32" rx="10" fill="#1b1c20" stroke="#282930"/>
+    <text x="40" y="140" fill="#71717a" font-size="11.5">Search conversations (Ctrl+K)</text>
+
+    <!-- Vault / Workspaces -->
+    <text x="30" y="182" fill="#71717a" font-size="10.5" font-weight="600" letter-spacing="0.8">STUDYVAULT</text>
+    <rect x="26" y="192" width="204" height="32" rx="10" fill="#222328"/>
+    <text x="40" y="212" fill="#e4e4e7" font-size="12">Indexed Notes &amp; PDFs</text>
+    <text x="218" y="212" text-anchor="end" fill="#10b981" font-size="10.5">42 pages</text>
+
+    <text x="30" y="256" fill="#71717a" font-size="10.5" font-weight="600" letter-spacing="0.8">RECENT</text>
+    <rect x="26" y="266" width="204" height="34" rx="10" fill="#26272d"/>
+    <text x="40" y="287" fill="#ffffff" font-size="12" font-weight="500">Fourier Transform Intuition</text>
+
+    <text x="40" y="324" fill="#a1a1aa" font-size="12">Distributed Consensus Notes</text>
+    <text x="40" y="356" fill="#a1a1aa" font-size="12">Paper Summary &amp; Citations</text>
+    <text x="40" y="388" fill="#71717a" font-size="12">Interactive Wave Simulation</text>
+
+    <!-- Bottom sidebar footer -->
+    <line x1="26" y1="576" x2="230" y2="576" stroke="#24252a"/>
+    <text x="36" y="604" fill="#a1a1aa" font-size="11.5">Vault</text>
+    <text x="112" y="604" fill="#a1a1aa" font-size="11.5">Settings</text>
+    <text x="192" y="604" fill="#a1a1aa" font-size="11.5">Theme</text>
+  </g>
+
+  <!-- CENTER CONVERSATION COLUMN -->
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Arial, sans-serif">
+    <!-- Top bar -->
+    <text x="276" y="84" fill="#f4f4f5" font-size="13.5" font-weight="600">Model Selector ▾</text>
+    <rect x="412" y="67" width="84" height="24" rx="12" fill="#232429" stroke="#30323a"/>
+    <text x="454" y="83" text-anchor="middle" fill="#a1a1aa" font-size="11">Turn 4 · 6k</text>
+
+    <!-- User message bubble -->
+    <rect x="470" y="114" width="320" height="44" rx="18" fill="#27282e"/>
+    <text x="490" y="140" fill="#f4f4f5" font-size="13">Derive the continuous Fourier transform</text>
+    <text x="772" y="140" text-anchor="end" fill="#93c5fd" font-size="11.5">@Ch3.pdf</text>
+
+    <!-- Assistant response block -->
+    <rect x="276" y="176" width="514" height="218" rx="16" fill="#1e1f24" stroke="#2b2c33"/>
+    <rect x="294" y="192" width="124" height="22" rx="11" fill="#1a2622" stroke="#24473a"/>
+    <text x="308" y="206.5" fill="#34d399" font-size="10.5" font-weight="500">✓ Verified · Python</text>
+    <rect x="428" y="192" width="96" height="22" rx="11" fill="#1e222b" stroke="#2e3545"/>
+    <text x="442" y="206.5" fill="#93c5fd" font-size="10.5">[1] Ch3.pdf P.14</text>
+
+    <text x="294" y="238" fill="#e4e4e7" font-size="13">Decomposing an aperiodic signal into continuous frequencies:</text>
+
+    <!-- Math formula box -->
+    <rect x="294" y="252" width="478" height="58" rx="12" fill="#16171b" stroke="#2b2c33"/>
+    <text x="533" y="287" text-anchor="middle" fill="#f8fafc" font-family="Georgia, 'Times New Roman', serif" font-size="18" font-style="italic">F(ω) = ∫ f(t) · e^(-iωt) dt</text>
+
+    <text x="294" y="334" fill="#a1a1aa" font-size="12.5">Select any formula or passage to quote losslessly as raw LaTeX,</text>
+    <text x="294" y="354" fill="#a1a1aa" font-size="12.5">or open an isolated inline side-thread without leaving the flow.</text>
+
+    <!-- Footer meta row -->
+    <text x="294" y="382" fill="#71717a" font-size="11">Copy   ·   Quote   ·   Side-Thread (1)   ·   $0.0012 (cached)</text>
+
+    <!-- Composer with active lossless quote chip + minimalist 3-button bar -->
+    <rect x="276" y="458" width="514" height="148" rx="22" fill="#222328" stroke="#343640" stroke-width="1.2"/>
+    <!-- Quote chip -->
+    <rect x="292" y="472" width="482" height="32" rx="10" fill="#1a1b20" stroke="#2e3038"/>
+    <rect x="292" y="472" width="3" height="32" rx="1.5" fill="#60a5fa"/>
+    <text x="306" y="492" fill="#d4d4d8" font-size="11.5">Quote:  F(ω) = ∫ f(t) e^(-iωt) dt  (lossless LaTeX)</text>
+
+    <text x="294" y="532" fill="#71717a" font-size="13">Ask a question, type @ to reference vault files or history...</text>
+
+    <!-- Minimalist 3 monochrome controls -->
+    <rect x="292" y="562" width="32" height="28" rx="14" fill="#2c2e35"/>
+    <text x="308" y="580.5" text-anchor="middle" fill="#e4e4e7" font-size="15">+</text>
+
+    <rect x="332" y="562" width="88" height="28" rx="14" fill="#2c2e35"/>
+    <text x="376" y="580" text-anchor="middle" fill="#e4e4e7" font-size="11.5">Thinking ▾</text>
+
+    <rect x="428" y="562" width="76" height="28" rx="14" fill="#2c2e35"/>
+    <text x="466" y="580" text-anchor="middle" fill="#e4e4e7" font-size="11.5">Search</text>
+
+    <circle cx="764" cy="576" r="15" fill="url(#accentPill)"/>
+    <path d="M764,569 L764,583 M759,574 L764,569 L769,574" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  </g>
+
+  <!-- RIGHT INLINE SIDE-THREAD DRAWER -->
+  <line x1="820" y1="54" x2="820" y2="630" stroke="#26272c" stroke-width="1"/>
+  <rect x="821" y="54" width="369" height="576" fill="#17181c"/>
+
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Arial, sans-serif">
+    <text x="844" y="84" fill="#f4f4f5" font-size="13.5" font-weight="600">Inline Side-Thread</text>
+    <text x="1166" y="84" text-anchor="end" fill="#71717a" font-size="11.5">Isolated Context</text>
+    <line x1="820" y1="100" x2="1190" y2="100" stroke="#26272c"/>
+
+    <!-- Anchor card -->
+    <rect x="844" y="118" width="322" height="52" rx="12" fill="#1f2026" stroke="#2d2f38"/>
+    <text x="858" y="138" fill="#71717a" font-size="10.5">ANCHORED PASSAGE</text>
+    <text x="858" y="158" fill="#d4d4d8" font-size="12">Why does e^(-iωt) represent rotation?</text>
+
+    <!-- Side-thread reply -->
+    <rect x="844" y="188" width="322" height="164" rx="14" fill="#1d1e24" stroke="#292b33"/>
+    <text x="860" y="214" fill="#e4e4e7" font-size="12.5" font-weight="500">Euler's Formula Intuition</text>
+    <text x="860" y="240" fill="#a1a1aa" font-size="12">By Euler's identity, e^(-iωt) traces the</text>
+    <text x="860" y="260" fill="#a1a1aa" font-size="12">unit circle clockwise at angular speed ω,</text>
+    <text x="860" y="280" fill="#a1a1aa" font-size="12">wrapping f(t) around the origin so the</text>
+    <text x="860" y="300" fill="#a1a1aa" font-size="12">center of mass peaks at matching freq.</text>
+
+    <rect x="860" y="316" width="132" height="24" rx="12" fill="#272932" stroke="#383b48"/>
+    <text x="926" y="332" text-anchor="middle" fill="#e4e4e7" font-size="11">↩ Quote to Main</text>
+
+    <!-- Side-thread composer -->
+    <rect x="844" y="552" width="322" height="54" rx="16" fill="#222328" stroke="#32343e"/>
+    <text x="862" y="584" fill="#71717a" font-size="12">Continue side-thread...</text>
+  </g>
+</svg>

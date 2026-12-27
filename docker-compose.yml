@@ -1,0 +1,14 @@
+services:
+  pocket-gpt:
+    build: .
+    container_name: pocket-gpt
+    restart: unless-stopped
+    ports:
+      - "${PORT:-3080}:3080"
+    environment:
+      PORT: "3080"
+      HOST: "0.0.0.0"
+      POCKET_GPT_TRUST_PROXY: "${POCKET_GPT_TRUST_PROXY:-0}"
+      POCKET_GPT_PROXY_URL: "${POCKET_GPT_PROXY_URL:-}"
+    volumes:
+      - ./data:/data

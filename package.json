@@ -1,0 +1,15 @@
+{
+  "name": "pocket-gpt",
+  "version": "0.13.0",
+  "private": true,
+  "license": "SEE LICENSE IN LICENSE",
+  "description": "Minimalist, ultra-lightweight self-hosted personal AI learning workbench (PC / Docker / VPS / Android Termux)",
+  "scripts": {
+    "dev:server": "pnpm --filter pocket-gpt-server dev",
+    "dev:web": "pnpm --filter pocket-gpt-web dev",
+    "build:web": "pnpm --filter pocket-gpt-web build",
+    "build:server": "pnpm --filter pocket-gpt-server build",
+    "build": "pnpm build:web && pnpm build:server",
+    "start": "node server/dist/server.mjs"
+  }
+}

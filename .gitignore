@@ -1,0 +1,34 @@
+# Dependencies & build outputs
+node_modules/
+server/dist/
+web/dist/
+dist-phone/
+pocket-gpt-bundle.tar.gz
+
+# Local releases, archives & Android build artifacts
+release/
+*.zip
+*.tar.gz
+*.apk
+android-shell/.keystore/
+android-shell/build/
+android-shell/dist/
+*.keystore
+*.p12
+*.jks
+
+# Environment & runtime private data
+.env
+.env.*
+!.env.example
+*.db
+*.db-wal
+*.db-shm
+*.sqlite*
+.pocket-gpt/
+data/
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db

@@ -1,0 +1,134 @@
+name: Release Multi-Platform Bundles
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag (e.g. v0.13.0)'
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: 'pnpm'
+
+      - name: Resolve release tag
+        id: meta
+        run: |
+          if [ "${{ github.event_name }}" = "push" ]; then
+            TAG="${GITHUB_REF_NAME}"
+          elif [ -n "${{ inputs.tag }}" ]; then
+            TAG="${{ inputs.tag }}"
+          else
+            TAG="v$(node -p "require('./package.json').version")"
+          fi
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "Using release tag: $TAG"
+
+      - name: Install dependencies and build
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm build
+
+      - name: Package multi-platform standalone & portable bundles
+        run: |
+          node scripts/package-release.mjs --tag "${{ steps.meta.outputs.tag }}" --out release-assets
+
+      - name: Build Android Companion Shell APK (best-effort)
+        continue-on-error: true
+        run: |
+          set -e
+          SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          BT="$(ls -d "$SDK"/build-tools/* 2>/dev/null | sort -V | tail -n 1)"
+          PLAT="$(ls -d "$SDK"/platforms/android-* 2>/dev/null | sort -V | tail -n 1)"
+          if [ -z "$BT" ] || [ -z "$PLAT" ] || [ ! -f "$PLAT/android.jar" ]; then
+            echo "Android SDK not available on runner; skipping APK."
+            exit 0
+          fi
+          WORK="/tmp/android-shell-build"
+          rm -rf "$WORK"
+          mkdir -p "$WORK/gen" "$WORK/classes" "$WORK/dex"
+          "$BT/aapt2" compile --dir android-shell/res -o "$WORK/res.zip"
+          "$BT/aapt2" link -o "$WORK/unaligned.apk" \
+            -I "$PLAT/android.jar" \
+            --manifest android-shell/AndroidManifest.xml \
+            --java "$WORK/gen" \
+            "$WORK/res.zip"
+          find android-shell/src "$WORK/gen" -name "*.java" > "$WORK/sources.txt"
+          javac -encoding UTF-8 -source 11 -target 11 -classpath "$PLAT/android.jar" -d "$WORK/classes" @"$WORK/sources.txt"
+          find "$WORK/classes" -name "*.class" > "$WORK/classes.txt"
+          java -cp "$BT/lib/d8.jar" com.android.tools.r8.D8 --min-api 26 --lib "$PLAT/android.jar" --output "$WORK/dex" @"$WORK/classes.txt"
+          (cd "$WORK/dex" && zip -q "$WORK/unaligned.apk" classes.dex)
+          "$BT/zipalign" -f -p 4 "$WORK/unaligned.apk" "$WORK/aligned.apk"
+          keytool -genkeypair -keystore "$WORK/community.p12" -storetype PKCS12 -alias pocketgpt \
+            -keyalg RSA -keysize 2048 -validity 9125 \
+            -storepass pocketgpt-release -keypass pocketgpt-release \
+            -dname "CN=PocketGPT, O=PocketGPT, C=US" >/dev/null 2>&1
+          java -jar "$BT/lib/apksigner.jar" sign \
+            --ks "$WORK/community.p12" --ks-key-alias pocketgpt \
+            --ks-pass pass:pocketgpt-release --key-pass pass:pocketgpt-release \
+            --out "release-assets/PocketGPT-${{ steps.meta.outputs.tag }}-android-shell.apk" \
+            "$WORK/aligned.apk"
+          ls -lh "release-assets/PocketGPT-${{ steps.meta.outputs.tag }}-android-shell.apk"
+
+      - name: Generate SHA256SUMS.txt
+        run: |
+          (cd release-assets && sha256sum * > SHA256SUMS.txt)
+          cat release-assets/SHA256SUMS.txt
+
+      - name: Prepare Release Notes
+        run: |
+          TAG="${{ steps.meta.outputs.tag }}"
+          cat > release-notes.md <<EOF
+          ## PocketGPT ${TAG}
+
+          **Zero-setup prebuilt packages** — unzip and run immediately without installing Node.js, Git, or build tools.
+
+          ### Which file should I download? / 下载哪个文件？
+
+          | Platform / 平台 | File / 文件名 | How to Run / 使用方式 |
+          | :--- | :--- | :--- |
+          | **Windows 10/11 (64-bit)** | \`PocketGPT-${TAG}-win-x64-standalone.zip\` | Unzip & double-click \`Start-PocketGPT.bat\` (zero Node.js required) |
+          | **macOS (Apple Silicon M1–M4)** | \`PocketGPT-${TAG}-macos-arm64-standalone.tar.gz\` | Extract & run \`Start-PocketGPT.command\` (zero Node.js required) |
+          | **macOS (Intel)** | \`PocketGPT-${TAG}-macos-x64-standalone.tar.gz\` | Extract & run \`Start-PocketGPT.command\` (zero Node.js required) |
+          | **Linux (x64 Desktop / VPS)** | \`PocketGPT-${TAG}-linux-x64-standalone.tar.gz\` | Extract & run \`./start-pocketgpt.sh\` (add \`--lan\` for LAN) |
+          | **Any OS (Node >= 22 installed)** | \`PocketGPT-${TAG}-portable.zip\` | Lightweight ~6 MB prebuilt bundle |
+          | **Android Termux (Self-Host)** | \`PocketGPT-${TAG}-termux.tar.gz\` | Extract to \`~/pocket-gpt\` & run \`~/pocket-gpt/start-termux.sh\` |
+          | **Android Companion Shell** | \`PocketGPT-${TAG}-android-shell.apk\` | Lightweight WebView client for connecting to your self-hosted server |
+
+          > All standalone bundles include the official SHA-256 verified Node.js 22 LTS runtime. User data is stored cleanly in \`~/.pocket-gpt\` and \`~/StudyVault\`, so upgrading the app folder never overwrites your conversations or notes.
+          EOF
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="${{ steps.meta.outputs.tag }}"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" release-assets/* --clobber
+            gh release edit "$TAG" --title "PocketGPT $TAG" --notes-file release-notes.md
+          else
+            gh release create "$TAG" release-assets/* \
+              --title "PocketGPT $TAG" \
+              --notes-file release-notes.md
+          fi
